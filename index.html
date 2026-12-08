@@ -388,5 +388,39 @@
   });
   document.getElementById('y').textContent = new Date().getFullYear();
 </script>
+<!-- Obsequio navideño · Opción A: cinta superior -->
+<style>
+  .xm-bar{position:sticky;top:0;z-index:70;background:linear-gradient(90deg,#a3001b,#d0112b 50%,#a3001b);color:#fff;font:500 14.5px/1.35 Inter,system-ui,sans-serif}
+  .xm-bar[hidden]{display:none}
+  .xm-bar .in{max-width:1160px;margin:0 auto;padding:9px 48px 9px 20px;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;text-align:left}
+  .xm-bar svg.g{width:26px;height:26px;flex:none}
+  .xm-bar b{font-weight:800;color:#ffd75e}
+  .xm-bar small{display:block;font-size:11.5px;opacity:.9}
+  .xm-bar small a{color:#fff;text-decoration:underline}
+  .xm-bar a.cta{flex:none;background:#ffd75e;color:#7a0013;font-weight:700;font-size:13px;text-decoration:none;padding:7px 14px;border-radius:999px;white-space:nowrap}
+  .xm-bar button{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:18px;line-height:30px;cursor:pointer}
+  body.xm-on header{top:var(--xm-h,0)}
+  @media (max-width:640px){.xm-bar .in{padding:8px 44px 8px 12px;gap:10px}.xm-bar{font-size:13px}.xm-bar svg.g{width:22px;height:22px}.xm-bar a.cta{display:none}}
+</style>
+<div class="xm-bar" id="xmBar" role="region" aria-label="Promoción de diciembre" hidden>
+  <div class="in">
+    <svg class="g" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#ffd75e" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="1.5"/><path d="M2 9h20v-3H2zM12 6v15M12 6c-2-4-6-4-6-1.5S10 6 12 6zm0 0c2-4 6-4 6-1.5S14 6 12 6z"/></g></svg>
+    <span><b>¡Paga puntual tu cuota en diciembre</b> y participa por una de las <b>10 anchetas navideñas de obsequio!</b><small>Válido del 1 al 31 de diciembre de 2026, solo para clientes al día. <a href="/condiciones-obsequio-navideno/">Aplican condiciones y restricciones.</a></small></span>
+    <a class="cta" href="/condiciones-obsequio-navideno/">Ver condiciones</a>
+    <button type="button" aria-label="Cerrar aviso">×</button>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('xmBar'); if(!el) return;
+  var hoy=new Date(), ini=new Date('2026-12-01T00:00:00-05:00'), fin=new Date('2027-01-01T00:00:00-05:00');
+  var preview=/[?&]rifa=1/.test(location.search);
+  var cerrado=false; try{cerrado=sessionStorage.getItem('xmBarCerrado')==='1'}catch(e){}
+  if(!preview && (hoy<ini||hoy>=fin||cerrado)) return;
+  document.body.insertBefore(el, document.body.firstChild); el.hidden=false; document.body.classList.add('xm-on');
+  var fix=function(){document.body.style.setProperty('--xm-h',el.offsetHeight+'px')}; fix(); addEventListener('resize',fix);
+  el.querySelector('button').onclick=function(){el.hidden=true;document.body.style.setProperty('--xm-h','0px');try{sessionStorage.setItem('xmBarCerrado','1')}catch(e){}};
+})();
+</script>
 </body>
 </html>
