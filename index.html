@@ -61,7 +61,7 @@
   .brand-name{font-weight:900;font-size:19px;color:var(--blue);letter-spacing:.01em;white-space:nowrap}
   .brand-tag{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-top:2px}
   .menu{display:flex;gap:28px;list-style:none}
-  .menu a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted)}
+  .menu a{text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);white-space:nowrap}
   .menu a:hover{color:var(--blue)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;padding:15px 24px;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;white-space:nowrap}
   .btn:active{transform:scale(.98)}
@@ -225,7 +225,8 @@
 .nos-mv{border-top:4px solid var(--yellow)}
 .nos-mv h3{font-size:24px;font-weight:800;color:var(--blue-dd);margin:0 0 8px}
 .nos-mv p{margin:0;color:var(--muted);font-size:16px;line-height:1.6}
-@media (max-width:1140px){.menu{gap:18px}}
+@media (max-width:1380px){.menu{gap:16px}.menu a{font-size:14px}}
+@media (max-width:1180px){.menu{gap:12px}.nav .btn-wa span{display:none}.nav .btn-wa{padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body>
@@ -263,6 +264,7 @@
       <li><a href="#credito">Crédito</a></li>
       <li><a href="#conocenos">Conócenos</a></li>
       <li><a href="#visitanos">Visítanos</a></li>
+      <li><a href="/medios-de-pago/">Medios de pago</a></li>
       <li><a href="/paz-y-salvo/">Paz y salvo</a></li>
     </ul>
     <a class="btn btn-wa btn-sm" data-wa="Hola Electromuebles E&C, quiero información." href="https://wa.me/573052386430" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
@@ -466,7 +468,7 @@
 
 <footer>
   <div class="wrap foot">
-    <div>© <span id="y">2026</span> ELECTROMUEBLES E&amp;C S.A.S. · NIT 901.206.710-5 · Ciénaga de Oro, Córdoba<div class="legal"><a href="/autorizacion-consulta/">Autorización de consulta</a> · <a href="/politica-de-privacidad/">Política de privacidad</a> · <a href="/terminos-y-condiciones/">Términos y condiciones</a> · <a href="/politica-datos-personales/">Política de datos personales</a><a href="/paz-y-salvo/">Paz y salvo</a></div></div>
+    <div>© <span id="y">2026</span> ELECTROMUEBLES E&amp;C S.A.S. · NIT 901.206.710-5 · Ciénaga de Oro, Córdoba<div class="legal"><a href="/medios-de-pago/">Medios de pago</a> · <a href="/autorizacion-consulta/">Autorización de consulta</a> · <a href="/politica-de-privacidad/">Política de privacidad</a> · <a href="/terminos-y-condiciones/">Términos y condiciones</a> · <a href="/politica-datos-personales/">Política de datos personales</a><a href="/paz-y-salvo/">Paz y salvo</a></div></div>
     <div class="social">
       <a href="https://www.facebook.com/electromuebleseyc" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.5c0-.7.2-1.2 1.3-1.2H17V2.2c-.3 0-1.4-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5V8H7v3.5h3V22h4V11.5h3l.5-3.5z"/></svg></a>
       <a href="https://www.instagram.com/electromuebleseyc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></svg></a>
