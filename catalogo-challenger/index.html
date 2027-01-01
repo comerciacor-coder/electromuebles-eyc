@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo · Electromuebles E&amp;C, Ciénaga de Oro</title>
-<meta name="description" content="Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores, aires, ventiladores y combos a crédito en Ciénaga de Oro, Córdoba. Distribuidor autorizado Challenger.">
+<meta name="description" content="Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores, aires, ventiladores y combos a crédito en Ciénaga de Oro, Córdoba. Challenger, Mabe y Haceb. Distribuidor autorizado Challenger.">
 <meta name="theme-color" content="#1f4fd1">
 <link rel="canonical" href="https://electromuebleseyc.com/catalogo-challenger/">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
@@ -158,7 +158,7 @@
   <div class="wrap">
     <span class="badge"><svg><use href="#i-shield"/></svg>Distribuidor autorizado Challenger</span>
     <h1>Catálogo</h1>
-    <p>Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores y más, con garantía de fábrica. Elige tu producto y cotiza tu crédito por WhatsApp.</p>
+    <p>Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores y más, con garantía de fábrica. Neveras y lavadoras Challenger, Mabe y Haceb. Elige tu producto y cotiza tu crédito por WhatsApp.</p>
   </div>
 </section>
 
@@ -166,9 +166,10 @@
   <div class="wrap">
     <label class="search">
       <svg><use href="#i-search"/></svg>
-      <input id="q" type="search" placeholder="Buscar: nevera, 55 pulgadas, campana 60 cm…" autocomplete="off" aria-label="Buscar productos">
+      <input id="q" type="search" placeholder="Buscar: nevera Haceb, lavadora 18 kg, 55 pulgadas…" autocomplete="off" aria-label="Buscar productos">
     </label>
     <div class="chips" id="cats" role="group" aria-label="Categorías"></div>
+    <div class="chips subchips" id="marcas" role="group" aria-label="Marcas"></div>
     <div class="chips subchips" id="subs" role="group" aria-label="Subcategorías"></div>
   </div>
 </div>
@@ -207,8 +208,8 @@
   document.getElementById('y').textContent = new Date().getFullYear();
 
   var $grid = document.getElementById('grid'), $count = document.getElementById('count');
-  var $cats = document.getElementById('cats'), $subs = document.getElementById('subs'), $q = document.getElementById('q');
-  var DATA = [], state = { c: '', s: '', q: '' };
+  var $cats = document.getElementById('cats'), $subs = document.getElementById('subs'), $marcas = document.getElementById('marcas'), $q = document.getElementById('q');
+  var DATA = [], state = { c: '', s: '', q: '', m: '' };
 
   var norm = function (t) { return (t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/["”″]/g, ' pulgadas '); };
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -219,14 +220,14 @@
   // Leer filtros de la URL (?c=Cocina&q=campana) para poder compartir enlaces
   try {
     var u = new URLSearchParams(location.search);
-    state.c = u.get('c') || ''; state.s = u.get('s') || ''; state.q = u.get('q') || '';
+    state.c = u.get('c') || ''; state.s = u.get('s') || ''; state.q = u.get('q') || ''; state.m = u.get('m') || '';
     $q.value = state.q;
   } catch (e) {}
 
   function syncUrl() {
     try {
       var u = new URLSearchParams();
-      if (state.c) u.set('c', state.c); if (state.s) u.set('s', state.s); if (state.q) u.set('q', state.q);
+      if (state.c) u.set('c', state.c); if (state.s) u.set('s', state.s); if (state.m) u.set('m', state.m); if (state.q) u.set('q', state.q);
       history.replaceState(null, '', location.pathname + (u.toString() ? '?' + u : ''));
     } catch (e) {}
   }
@@ -240,24 +241,34 @@
   }
 
   function renderChips() {
-    var cats = [], counts = {};
-    DATA.forEach(function (p) { if (!counts[p.c]) { counts[p.c] = 0; cats.push(p.c); } counts[p.c]++; });
+    var cats = [], counts = {}, BASE = DATA.filter(function (p) { return !state.m || marca(p) === state.m; });
+    BASE.forEach(function (p) { if (!counts[p.c]) { counts[p.c] = 0; cats.push(p.c); } counts[p.c]++; });
+    if (state.c && !counts[state.c]) { state.c = ''; state.s = ''; }
     $cats.innerHTML = '';
-    $cats.appendChild(chip('Todos', '', !state.c, DATA.length, function () { state.c = ''; state.s = ''; update(); }));
+    $cats.appendChild(chip('Todos', '', !state.c, BASE.length, function () { state.c = ''; state.s = ''; update(); }));
     cats.forEach(function (c) {
       $cats.appendChild(chip(LABEL[c] || c, c, state.c === c, counts[c], function (v) { state.c = v; state.s = ''; update(); }));
     });
     $subs.innerHTML = '';
     if (state.c) {
       var subs = [], sc = {};
-      DATA.forEach(function (p) { if (p.c === state.c && p.s) { if (!sc[p.s]) { sc[p.s] = 0; subs.push(p.s); } sc[p.s]++; } });
+      BASE.forEach(function (p) { if (p.c === state.c && p.s) { if (!sc[p.s]) { sc[p.s] = 0; subs.push(p.s); } sc[p.s]++; } });
       if (subs.length > 1) {
         $subs.appendChild(chip('Todo ' + (LABEL[state.c] || state.c).toLowerCase(), '', !state.s, null, function () { state.s = ''; update(); }));
         subs.forEach(function (s) { $subs.appendChild(chip(s, s, state.s === s, sc[s], function (v) { state.s = v; update(); })); });
       }
     }
+    // Marcas (con la categoría elegida, solo las que tienen productos en ella)
+    var marcas = [], mc = {};
+    DATA.forEach(function (p) { if (state.c && p.c !== state.c) return; var m = marca(p); if (!mc[m]) { mc[m] = 0; marcas.push(m); } mc[m]++; });
+    marcas.sort(function (x, y) { return mc[y] - mc[x]; });
+    $marcas.innerHTML = '';
+    if (marcas.length > 1 || state.m) {
+      $marcas.appendChild(chip('Todas las marcas', '', !state.m, null, function () { state.m = ''; update(); }));
+      marcas.forEach(function (m) { $marcas.appendChild(chip(m, m, state.m === m, mc[m], function (v) { state.m = v; update(); })); });
+    }
     // Mostrar el filtro activo en celulares (las fichas se desplazan de lado)
-    [$cats, $subs].forEach(function (box) {
+    [$cats, $subs, $marcas].forEach(function (box) {
       var on = box.querySelector('[aria-pressed="true"]');
       if (on) box.scrollLeft = on.offsetLeft - box.clientWidth / 2 + on.offsetWidth / 2;
     });
@@ -268,6 +279,7 @@
     var list = DATA.filter(function (p) {
       if (state.c && p.c !== state.c) return false;
       if (state.s && p.s !== state.s) return false;
+      if (state.m && marca(p) !== state.m) return false;
       if (!words.length) return true;
       var hay = norm(p.n + ' ' + p.c + ' ' + p.s + ' ' + marca(p));
       return words.every(function (w) { return hay.indexOf(w) > -1; });
