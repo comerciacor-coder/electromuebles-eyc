@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo · Electromuebles E&amp;C, Ciénaga de Oro</title>
-<meta name="description" content="Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores, aires, ventiladores y combos a crédito en Ciénaga de Oro, Córdoba. Challenger, Mabe, Haceb, Samsung y LG. Distribuidor autorizado Challenger.">
+<meta name="description" content="Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores, aires, ventiladores y combos a crédito en Ciénaga de Oro, Córdoba. Challenger, Mabe, Haceb, Samsung, LG y Midea. Distribuidor autorizado Challenger.">
 <meta name="theme-color" content="#1f4fd1">
 <link rel="canonical" href="https://electromuebleseyc.com/catalogo-challenger/">
 <link rel="icon" type="image/png" sizes="64x64" href="/img/favicon-64.png">
@@ -158,7 +158,7 @@
   <div class="wrap">
     <span class="badge"><svg><use href="#i-shield"/></svg>Distribuidor autorizado Challenger</span>
     <h1>Catálogo</h1>
-    <p>Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores y más, con garantía de fábrica. Neveras y lavadoras Challenger, Mabe, Haceb, Samsung y LG. Elige tu producto y cotiza tu crédito por WhatsApp.</p>
+    <p>Televisores, neveras, lavadoras, estufas, hornos, campanas, calentadores y más, con garantía de fábrica. Neveras, lavadoras y estufas Challenger, Mabe, Haceb, Samsung y LG, y aires acondicionados Challenger, Midea y Mabe. Elige tu producto y cotiza tu crédito por WhatsApp.</p>
   </div>
 </section>
 
@@ -293,7 +293,7 @@
       var msg = 'Hola, me interesa este producto ' + marca(p) + ' a crédito: ' + p.n + ' (ref. web ' + p.id + '). ¿Precio y cuotas?';
       var g = gar(p.g);
       return '<article class="card">' +
-        '<div class="pic">' + (p.b ? '<span class="tag brand">' + esc(p.b) + '</span>' : (p.s ? '<span class="tag">' + esc(p.s) + '</span>' : '')) +
+        '<div class="pic">' + '<span class="tag brand">' + esc(marca(p)) + '</span>' +
           '<img loading="lazy" decoding="async" width="400" height="400" src="' + img(p) + '" alt="' + esc(p.n) + '" onerror="this.style.opacity=0">' +
         '</div>' +
         '<div class="body"><h3 title="' + esc(p.n) + '">' + esc(p.n) + '</h3>' +
