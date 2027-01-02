@@ -158,15 +158,19 @@
   .final h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;margin-bottom:8px}
   .final p{color:#d9e3ff;font-size:17px}
 
-  footer{padding:40px 0 100px;color:var(--muted);font-size:14px}
-  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line);padding-top:28px}
-  .legal{margin-top:8px;font-size:13px;line-height:1.9}
-  .legal a{color:var(--muted)}
-  .legal a:hover{color:var(--blue)}
-  .social{display:flex;gap:10px}
-  .social a{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
-  .social a:hover{color:var(--blue);border-color:var(--blue)}
-  .social svg{width:20px;height:20px}
+  .pie{background:var(--blue-dd);color:#c8d3ee;font-size:15px;padding:64px 0 40px;margin-top:40px}
+  .pie-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  .pie-logo{display:inline-block;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:22px}
+  .pie-logo img{display:block;height:34px;width:auto}
+  .pie p{margin:0 0 14px;line-height:1.7;max-width:460px}
+  .pie h2{color:#fff;font-size:22px;margin:6px 0 18px}
+  .pie ul{list-style:none;margin:0;padding:0}
+  .pie li{margin:0 0 12px}
+  .pie a{color:#fff}
+  .pie a:hover{color:#c9d6ff}
+  .pie-final{border-top:1px solid rgba(255,255,255,.18);margin-top:40px;padding:26px 90px 0 0;font-size:14px}
+  @media (max-width:860px){.pie-grid{grid-template-columns:1fr 1fr}.pie-grid>div:first-child{grid-column:1/-1}}
+  @media (max-width:520px){.pie{padding:44px 0 32px}.pie-grid{grid-template-columns:1fr;gap:28px}.pie-logo img{height:28px}}
 
   .fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(31,168,85,.45);text-decoration:none}
   .fab svg{width:32px;height:32px}
@@ -452,13 +456,38 @@
   </section>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <div>© <span id="y">2027</span> ELECTROMUEBLES E&amp;C S.A.S. · NIT 901.206.710-5 · Ciénaga de Oro, Córdoba<div class="legal"><a href="/medios-de-pago/">Medios de pago</a> · <a href="/autorizacion-consulta/">Autorización de consulta</a> · <a href="/politica-de-privacidad/">Política de privacidad</a> · <a href="/terminos-y-condiciones/">Términos y condiciones</a> · <a href="/politica-de-garantias/">Política de garantías</a> · <a href="/politica-datos-personales/">Política de datos personales</a> · <a href="/paz-y-salvo/">Paz y salvo</a> · <a href="/atencion-al-cliente/">Atención al cliente y PQRS</a></div></div>
-    <div class="social">
-      <a href="https://www.facebook.com/electromuebleseyc" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M14 8V6.5c0-.7.2-1.2 1.3-1.2H17V2.2c-.3 0-1.4-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5V8H7v3.5h3V22h4V11.5h3l.5-3.5z"/></svg></a>
-      <a href="https://www.instagram.com/electromuebleseyc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></g></svg></a>
+<footer class="pie">
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <a class="pie-logo" href="/" aria-label="Electromuebles E&amp;C, inicio"><img src="/img/logo-eyc.png" alt="Electromuebles E&amp;C · Tecnología, electrodomésticos y muebles" width="1239" height="152" loading="lazy"></a>
+        <p>Tecnología, electrodomésticos y muebles de contado y a crédito. Te asesoramos por WhatsApp, en nuestra tienda o en tu casa.</p>
+        <p>ELECTROMUEBLES E&amp;C S.A.S. · <span style="white-space:nowrap">NIT 901.206.710-5</span><br>Calle 6 #15-34, Ciénaga de Oro, Córdoba</p>
+      </div>
+      <div>
+        <h2>Contacto</h2>
+        <ul>
+          <li>WhatsApp: <a data-wa="Hola Electromuebles E&amp;C, quiero información." href="https://wa.me/573052386430" target="_blank" rel="noopener">305 238 6430</a></li>
+          <li>Teléfono: <a href="tel:+573128993010">312 899 3010</a></li>
+          <li>Instagram: <a href="https://www.instagram.com/electromuebleseyc/" target="_blank" rel="noopener">@electromuebleseyc</a></li>
+          <li>Facebook: <a href="https://www.facebook.com/electromuebleseyc" target="_blank" rel="noopener">Electromuebles E&amp;C</a></li>
+          <li><a href="/medios-de-pago/">Medios de pago</a></li>
+          <li><a href="/paz-y-salvo/">Solicitar paz y salvo</a></li>
+          <li><a href="/atencion-al-cliente/">Atención al cliente y PQRS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/autorizacion-consulta/">Autorización de consulta</a></li>
+          <li><a href="/politica-de-privacidad/">Política de privacidad</a></li>
+          <li><a href="/terminos-y-condiciones/">Términos y condiciones</a></li>
+          <li><a href="/politica-de-garantias/">Política de garantías</a></li>
+          <li><a href="/politica-datos-personales/">Política de datos personales</a></li>
+        </ul>
+      </div>
     </div>
+    <div class="pie-final">© <span id="y">2027</span> ELECTROMUEBLES E&amp;C S.A.S. Todos los derechos reservados.</div>
   </div>
 </footer>
 
