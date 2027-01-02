@@ -152,7 +152,7 @@
         </ul>
       </div>
     </div>
-    <div class="pie-final">© 2026 ELECTROMUEBLES E&amp;C S.A.S. Todos los derechos reservados.</div>
+    <div class="pie-final">© <span class="anio">2027</span> ELECTROMUEBLES E&amp;C S.A.S. Todos los derechos reservados.</div>
   </div>
 </footer>
 <script>
@@ -205,5 +205,6 @@
   document.getElementById('ps-volver').addEventListener('click', function () { token = null; f2.hidden = true; f1.hidden = false; mostrar(''); });
 })();
 </script>
+<script>document.querySelectorAll('.anio').forEach(function(e){e.textContent=new Date().getFullYear();});</script>
 </body>
 </html>
